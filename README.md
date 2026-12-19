@@ -1,164 +1,275 @@
-<div align="center">
+# Rent4U — Car Rental Mobile App
 
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
+![REST API](https://img.shields.io/badge/REST_API-252525?style=for-the-badge)
 
-  Flutter · Dart · Firebase · REST API · Google Maps
+A Flutter-based car rental mobile application that brings vehicle discovery, rental booking, and account management into a unified mobile experience.
 
-  Features · Architecture · Getting started · Project structure · Application preview
-</div>Overview
-Rent4U brings vehicle discovery, rental booking, and account management into one mobile experience. Users can explore a categorized car catalog, compare vehicle specifications, save favorites, choose pickup and drop-off dates and cities, and review the estimated rental total before submitting a booking.
+---
 
-The application uses Flutter for its interface, Firebase for authentication and user-related data, and a REST API (currently MockAPI) for the vehicle inventory.
-Project status: Development prototype. The current implementation is intended for demonstration and further development, not production rentals or use with real customer credentials.
+## Application Preview
 
-Application preview
-<div align="center">
-  <img src="assets/images/image1.jpeg" alt="Rent4U home, vehicle catalog, car details and booking confirmation screens" width="100%">
-</div>Home screen · Vehicle catalog · Car details · Booking confirmation
-Features
-Area	Functionality
-Vehicle discovery	Browse cars by category; search by brand or model; view popular models and availability.
-Vehicle details	Explore specifications, features, descriptions, images, and daily rental prices.
-Rental booking	Select a vehicle, pickup/drop-off cities and dates; calculate rental duration and total price; optionally request a driver.
-Booking management	View and request cancellation of personal bookings.
-Favorites	Save and remove preferred vehicles.
-Authentication	Email/password registration and sign-in, Google sign-in, and password reset.
-Account management	Edit profile details and upload a profile photo; change password and request account deletion.
-Company information	About Us page with video content and Google Maps integration.
-Localization	Language switching with English, Turkish, and Arabic translation resources. Translation completeness varies; French, Spanish, and German are listed in the UI but their resources are not included.
-Vehicle categories: Sedan, SUV, Hatchback, Pickup, Luxury, Electric, and Sports Car.
+![Rent4U Application Preview](assets/images/image1.jpeg)
 
-No online payment gateway is implemented in the current version.
-Rental journey
-```mermaid
-flowchart LR
-    A[Browse cars] --> B[Vehicle details]
-    B --> C[Select cities and dates]
-    C --> D[Review price and driver option]
-    D --> E[Submit booking]
-    E --> F[View my bookings]
-```
-Technology stack
-Technology	Purpose
-Flutter & Dart	Mobile app and user interface
-Firebase Authentication	Identity and sign-in
-Cloud Firestore	User profiles, bookings, and favorites
-Firebase Storage	Profile picture uploads
-MockAPI / HTTP	Vehicle catalog and availability updates
-Google Maps for Flutter	Company location
-Easy Localization	JSON-based localization
-Google Fonts	Typography
-Shared Preferences	Local preferences
-Architecture
-Rent4U currently follows a screen-based Flutter structure. Stateful widgets handle screen state and interact directly with Firebase and the REST API.
+*Home Screen · Vehicle Catalog · Car Details · Booking Confirmation*
+
+---
+
+## Overview
+
+Rent4U is a mobile application designed to simplify the car rental experience. Users can browse vehicles, explore specifications, save their favorite cars, select rental dates and locations, and review rental costs before confirming a booking.
+
+The application integrates Flutter with Firebase services and a REST API to manage authentication, user profiles, vehicle inventory, and rental bookings.
+
+---
+
+## Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| Vehicle Discovery | Browse and search vehicles by category, brand, or model. |
+| Vehicle Details | Explore vehicle specifications, images, features, and rental prices. |
+| Rental Booking | Select rental dates, pickup and drop-off cities, and driver options. |
+| Booking Management | View personal bookings and request cancellations. |
+| Favorites | Save and manage preferred vehicles. |
+| Authentication | Email/password authentication, Google Sign-In, and password reset. |
+| User Profile | Manage personal information and profile pictures. |
+| Localization | English, Arabic, and Turkish language resources. |
+| Google Maps | View the company location through integrated maps. |
+
+### Vehicle Categories
+
+- Sedan
+- SUV
+- Hatchback
+- Pickup
+- Luxury
+- Electric
+- Sports Car
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+| :--- | :--- |
+| Flutter | Cross-platform application framework |
+| Dart | Programming language |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | User profiles, bookings, and favorites |
+| Firebase Storage | Profile image storage |
+| MockAPI | Vehicle inventory and availability |
+| REST API / HTTP | Data communication |
+| Google Maps | Location services |
+| Easy Localization | Multilingual support |
+| Google Fonts | Application typography |
+| Shared Preferences | Local preferences |
+
+---
+
+## System Architecture
+
+The application follows a screen-based Flutter architecture, integrating Firebase services and REST API endpoints.
+
 ```mermaid
 flowchart TD
-    App["Flutter application"] --> Auth["Firebase Authentication"]
-    App --> DB["Cloud Firestore"]
-    App --> Storage["Firebase Storage"]
-    App --> API["MockAPI REST endpoint"]
-    App --> Maps["Google Maps"]
-    App --> Local["Local preferences and translation assets"]
-    DB --> Users["users"]
-    DB --> Bookings["CarBooking"]
-    DB --> Favorites["FavoriteCar"]
-    API --> Catalog["Cars and availability"]
-    Storage --> Photos["profile_pictures"]
+    A["Rent4U Flutter Application"]
+    A --> B["Firebase Authentication"]
+    A --> C["Cloud Firestore"]
+    A --> D["Firebase Storage"]
+    A --> E["REST API / MockAPI"]
+    A --> F["Google Maps"]
+
+    B --> G["User Authentication"]
+    C --> H["User Profiles"]
+    C --> I["Bookings"]
+    C --> J["Favorites"]
+    D --> K["Profile Images"]
+    E --> L["Vehicle Inventory"]
+    F --> M["Company Location"]
 ```
-Data model
-Service	Resource	Purpose
-Firestore	users/{uid}	User profile metadata
-Firestore	CarBooking	Booking records, dates, cities, and pricing
-Firestore	FavoriteCar	User-to-vehicle favorites
-Firebase Storage	profile_pictures/{uid}.jpg	Profile images
-REST API	/cars	Vehicle catalog
-REST API	/cars/{id}	Vehicle availability updates
-The vehicle model is defined in [car.dart](lib/utilities/car.dart). Booking creation and availability changes are currently performed as separate operations across two services; they are not an atomic reservation transaction.
-Project structure
-lib/
-├── main.dart                    # App initialization and localization
-├── screen/
-│   ├── welcome_page.dart        # Welcome and entry screen
-│   ├── signin_page.dart         # Sign-in and password reset
-│   ├── signup_page.dart         # Registration
-│   ├── navigator.dart           # Main navigation
-│   ├── home_page.dart           # Vehicle discovery
-│   ├── CarDetails.dart          # Vehicle information and favorites
-│   ├── Categories/              # Category-specific vehicle views
-│   ├── booking.dart             # Rental selection
-│   ├── confirm_Booking.dart     # Price calculation and confirmation
-│   └── thank.dart               # Booking completion screen
-├── Drawer_Screens/
-│   ├── mycars.dart              # Personal bookings
-│   ├── myFavorite.dart          # Saved vehicles
-│   ├── profileScreen.dart       # User profile
-│   ├── Setting.dart             # Account and language settings
-│   ├── Privacy.dart             # Privacy information
-│   └── aboutUs.dart             # Company information
-└── utilities/
-    └── car.dart                 # Vehicle data model
 
-assets/
-├── images/                      # App graphics
-├── translation/                 # Localization JSON files
-└── videos/                      # Bundled company video
+---
 
-android/                         # Android platform project
-ios/                             # iOS platform project
-test/                            # Flutter test directory
-pubspec.yaml                     # Dependencies and asset declarations
-Additional desktop and web scaffolding is present, but platform compatibility has not been established.
-Getting started
-The following is a development setup guide. The current repository snapshot needs dependency and configuration fixes before a clean build can be guaranteed.
-Prerequisites
-- Flutter SDK and compatible Dart SDK. The committed lockfile requires Dart 3.7 or newer (below Dart 4) and Flutter 3.27 or newer; the SDK declaration in pubspec.yaml must be reconciled with it.
-- Android Studio, Android SDK and the configured Android NDK, or a compatible Flutter Android toolchain.
-- An Android emulator or physical test device (Android minimum SDK 23).
-- A dedicated Firebase development project.
-- A test vehicle REST API and restricted Google Maps API key.
-1. Open the project
-Clone or download this repository and open its root directory (the directory containing pubspec.yaml).
+## Rental Workflow
 
-Check the local Flutter toolchain:
-flutter --version
+```mermaid
+flowchart TD
+    A["Browse Vehicles"] --> B["View Vehicle Details"]
+    B --> C["Select Rental Dates and Cities"]
+    C --> D["Choose Driver Option"]
+    D --> E["Review Rental Cost"]
+    E --> F["Confirm Booking"]
+    F --> G["View My Bookings"]
+```
+
+---
+
+## Data Model
+
+| Service | Resource | Purpose |
+| :--- | :--- | :--- |
+| Firestore | `users/{uid}` | User profiles |
+| Firestore | `CarBooking` | Rental bookings |
+| Firestore | `FavoriteCar` | Favorite vehicles |
+| Firebase Storage | `profile_pictures/` | Profile images |
+| REST API | `/cars` | Vehicle catalog |
+| REST API | `/cars/{id}` | Vehicle availability |
+
+The vehicle data model is defined in [`car.dart`](lib/utilities/car.dart).
+
+---
+
+## Project Structure
+
+```text
+Rent4U/
+│
+├── lib/
+│   ├── main.dart
+│   ├── screen/
+│   │   └── Categories/
+│   ├── Drawer_Screens/
+│   └── utilities/
+│
+├── assets/
+│   ├── images/
+│   ├── translation/
+│   └── videos/
+│
+├── android/
+├── ios/
+├── test/
+├── pubspec.yaml
+└── README.md
+```
+
+| Directory | Description |
+| :--- | :--- |
+| `lib/screen/` | Application screens and navigation |
+| `lib/screen/Categories/` | Vehicle category screens |
+| `lib/Drawer_Screens/` | Profile, settings, bookings, and favorites |
+| `lib/utilities/` | Data models and utilities |
+| `assets/images/` | Application images and graphics |
+| `assets/translation/` | Localization resources |
+| `assets/videos/` | Application video content |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK and compatible Dart SDK
+- Android Studio or Visual Studio Code
+- Android SDK and emulator
+- Firebase development project
+- MockAPI development endpoint
+- Restricted Google Maps API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/BKhawlani/Rental-Car-Mobile-App-RENT4U.git
+```
+
+Open the downloaded project directory.
+
+### 2. Check the Flutter Environment
+
+```bash
 flutter doctor
-Before installing dependencies, resolve the Dart SDK constraint mismatch and declare the directly imported http and path_provider packages in pubspec.yaml. Reconcile dependencies with the selected Flutter release instead of blindly upgrading every package.
-2. Configure development services
-Firebase
-1. Create an isolated development Firebase project and register an Android application using the current application ID, com.example.rental_car_project, or update the ID consistently throughout the project.
-2. Enable Email/Password and Google authentication; configure the required app signing fingerprints for Google sign-in.
-3. Configure Firestore and Storage with authenticated, owner-scoped access rules. Do not use public read/write rules.
-4. Use your own project's Android configuration in android/app/google-services.json. Do not connect to the original project's live data.
-5. For iOS, generate and integrate the required Firebase platform configuration before attempting an iOS build.
-Vehicle API
+```
 
-The current source contains a hard-coded MockAPI endpoint in multiple screens. Replace those references with your own isolated test endpoint. A centralized API client and environment-based endpoint configuration are planned improvements.
+### 3. Configure Firebase
 
-Your test API should provide car list reads and availability updates compatible with the existing vehicle model.
+Create a dedicated Firebase development project and configure:
 
-Google Maps
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Google Sign-In
+- Authenticated, owner-scoped security rules
 
-Configure a restricted development key for the Maps SDK and use it in the Android Maps configuration in android/app/src/main/AndroidManifest.xml. Do not distribute unrestricted keys. Complete iOS-specific Maps configuration before testing on iOS.
-3. Install dependencies and run
-After completing the fixes and services above, run the following from the project root:
+Add your Firebase Android configuration file to:
+
+```text
+android/app/google-services.json
+```
+
+### 4. Configure External Services
+
+Replace the existing MockAPI endpoint with your development endpoint.
+
+Configure a restricted Google Maps API key in:
+
+```text
+android/app/src/main/AndroidManifest.xml
+```
+
+### 5. Install Dependencies
+
+Resolve the SDK constraints and dependency compatibility before running:
+
+```bash
 flutter pub get
-flutter analyze
+```
+
+### 6. Run the Application
+
+```bash
 flutter run
-To build an Android APK after configuring release signing:
+```
+
+### 7. Build Android APK
+
+After resolving build compatibility and configuring release signing:
+
+```bash
 flutter build apk --release
-4. Testing
-flutter test
-The included widget test is the original Flutter counter template and must be replaced with application-specific tests. A passing test suite and successful mobile build are not claimed for the current snapshot.
-Localization
-Translation resources are located in [assets/translation](assets/translation/).
-Language	Locale	Status
-English	en-US	Partial resource file
-Turkish	tr-TR	Resource file available; completeness not runtime-verified
-Arabic	ar-YE	Resource file available; completeness and RTL not runtime-verified
-French	fr-FR	Resource file missing
-Spanish	es-ES	Resource file missing
-German	de-GER (current code)	Resource file missing; locale identifier needs correction
-The currently configured fallback locale is Turkish.
-Author
-Bashar Alkhawlani — Developer
-License
-No license file is included in the reviewed repository snapshot. A license should be selected by the copyright owner before distributing the repository for reuse.
+```
+
+---
+
+## Localization
+
+The application includes localization resources for:
+
+| Language | Locale |
+| :--- | :--- |
+| English | `en-US` |
+| Arabic | `ar-YE` |
+| Turkish | `tr-TR` |
+
+Translation resources are located in:
+
+```text
+assets/translation/
+```
+
+---
+
+## Project Status
+
+Rent4U is a development prototype intended to demonstrate mobile application development, Firebase integration, REST API communication, and rental workflows.
+
+Production use requires additional security, booking consistency, dependency compatibility, and testing improvements.
+
+---
+
+## Author
+
+**Bashar Alkhawlani**
+
+Software Developer
+
+[![GitHub](https://img.shields.io/badge/GitHub-BKhawlani-181717?style=for-the-badge&logo=github)](https://github.com/BKhawlani)
+
+---
+
+## License
+
+No open-source license has been specified for this project.
