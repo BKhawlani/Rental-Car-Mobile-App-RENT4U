@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+HEAD
 # rental_car_project
 
 A new Flutter project.
