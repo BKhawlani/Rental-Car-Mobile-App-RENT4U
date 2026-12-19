@@ -264,7 +264,7 @@ Production use requires additional security, booking consistency, dependency com
 
 **Bashar Alkhawlani**
 
-Software Developer
+Software Engineer
 
 [![GitHub](https://img.shields.io/badge/GitHub-BKhawlani-181717?style=for-the-badge&logo=github)](https://github.com/BKhawlani)
 
