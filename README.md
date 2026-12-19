@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="assets/images/app_icon.png" alt="Rent4U app icon" width="120">Rent4U
-  A Flutter mobile application for discovering and renting cars.
+
 
   Flutter · Dart · Firebase · REST API · Google Maps
 
@@ -13,7 +12,7 @@ Project status: Development prototype. The current implementation is intended fo
 
 Application preview
 <div align="center">
-  <img src="docs/images/app-preview.webp" alt="Rent4U home, vehicle catalog, car details and booking confirmation screens" width="100%">
+  <img src="assets/images/image1.jpeg" alt="Rent4U home, vehicle catalog, car details and booking confirmation screens" width="100%">
 </div>Home screen · Vehicle catalog · Car details · Booking confirmation
 Features
 Area	Functionality
